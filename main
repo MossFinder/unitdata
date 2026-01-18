@@ -1,0 +1,89 @@
+local UnitData = {
+
+	Bakuto = {
+		order = 1,
+		name = "Bakuto",
+		idleanimation = "rbxassetid://108044950077322",
+		walkanimation = "rbxassetid://180426354",
+		attackanimation = "rbxassetid://90469729036287",
+		knockbackanimation = "rbxassetid://106874844958816",
+		attacktype = "範囲",
+		price = 150,
+		health = 500,
+		walkspeed = 10,
+		damage = 70,
+		attackcooldown = 2.5,
+		cooldown = 2,
+		
+	},
+	
+	
+	
+	Domino = {
+		order = 2,
+		name = "Domino",
+		idleanimation = "rbxassetid://108044950077322",
+		walkanimation = "rbxassetid://180426354",
+		attackanimation = "rbxassetid://90469729036287",
+		knockbackanimation = "rbxassetid://106874844958816",
+		attacktype = "単体",
+		price = 2400,
+		walkspeed = 10,
+		health = 1500,
+		damage = 120,
+		attackcooldown = 1,
+		cooldown = 22,
+	},
+
+	Kuyuin = {
+		order = 3,
+		name = "Kuyuin",
+		idleanimation = "rbxassetid://98792915023706",
+		walkanimation = "rbxassetid://98792915023706",
+		attackanimation = "",
+		knockbackanimation = "rbxassetid://106874844958816",
+		attacktype = "範囲",
+		price = 0,
+		walkspeed = 1,
+		health = 9999999999,
+		damage = 99999,
+		attackcooldown = 0.01,
+		cooldown = 0.5,
+	},
+	
+	
+	Udokusuburger = {
+		order = 4,
+		name = "Udokusuburger",
+		idleanimation = "rbxassetid://112710237163737",
+		walkanimation = "rbxassetid://85989395258011",
+		attackanimation = "rbxassetid://86224065677330",
+		knockbackanimation = "rbxassetid://106874844958816",
+		attacktype = "範囲",
+		price = 600,
+		walkspeed = 5,
+		health = 450,
+		damage = 350,
+		attackcooldown = 5,
+		cooldown = 10,
+	},
+}
+
+
+function UnitData:GetOrderedList()
+	local list = {}
+
+	for _, unit in pairs(self) do
+		if type(unit) == "table" and unit.order then
+			table.insert(list, unit)
+		end
+	end
+
+	table.sort(list, function(a, b)
+		return a.order < b.order
+	end)
+
+	return list
+end
+
+return UnitData
